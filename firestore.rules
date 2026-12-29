@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each restaurant writes one summary document under a long random key.
+    match /t2shops/{shop} {
+      allow get: if shop.size() >= 24;
+      allow create, update: if shop.size() >= 24
+        && request.resource.data.keys().hasOnly(['data', 'updated'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 500000;
+    }
+  }
+}

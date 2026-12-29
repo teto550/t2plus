@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T2+ تقارير صاحب المطعم</title>
+<meta name="description" content="تقرير مبيعات المطعم على الموبايل من برنامج كاشير T2+.">
+<meta name="claude:search" content="A phone page for a restaurant owner that shows today's sales from the T2+ cashier: total, orders, cash and card, open tables, the busiest hours, top items and the last two weeks. It refreshes every minute.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:T2Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:T2Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:T2Cairo;font-weight:400;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T2Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede8);--mut:light-dark(#6b655e,#a59d94);--ln:light-dark(#d6d1ca,#3a352f);--acc:#c8371e;--ok:#1f7a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 T2Cairo,Tahoma,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{background:#141210;color:#f1ede8;padding:14px 16px;border-bottom:4px solid var(--acc);display:flex;align-items:center;gap:10px}
+.logo{font-weight:700;font-size:26px}.logo b{color:#ff6a4d}
+header h1{font-size:18px;margin:0;flex:1}
+header button{background:#34302b;color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px;font:inherit;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:12px 14px 30px}
+.upd{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.hero{background:#0c1710;color:#79f59a;border-radius:16px;padding:16px;margin-bottom:12px}
+.hero span{color:#a9f5bf;font-weight:700}
+.hero b{display:block;font:700 44px/1.1 Consolas,"Courier New",monospace;direction:ltr;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.box{background:var(--pan);border-radius:14px;padding:12px;border:1px solid var(--ln)}
+.box span{display:block;color:var(--mut);font-size:13px}.box b{font-size:24px}
+h2{font-size:17px;margin:18px 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hours{display:flex;align-items:flex-end;gap:2px;height:120px;background:var(--pan);border-radius:14px;padding:10px;border:1px solid var(--ln);direction:ltr}
+.hours div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);direction:ltr;padding:2px 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--pan);border-radius:14px;overflow:hidden}
+td,th{padding:8px;border-bottom:1px solid var(--ln);text-align:start}
+.msg{background:var(--pan);border-radius:14px;padding:16px;border:1px solid var(--ln)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">T2<b>+</b></div><h1 id="shop">تقارير المطعم</h1><button id="rf">تحديث</button></header>
+<main id="m"><div class="msg">بيحمّل التقرير...</div></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const h=new URLSearchParams(location.hash.slice(1)),P=h.get('p'),K=h.get('k'),SK=h.get('s');
+function bars(arr){const mx=Math.max(1,...arr.map(x=>x[1]));return arr.map(([n,v,t])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${esc(t)}</b></div>`).join('')}
+function render(x){
+ const c=esc(x.cur||'ج.م'),t=x.today||{},ago=Math.round((Date.now()-x.at)/60000);
+ $('#shop').textContent=x.shop||'تقارير المطعم';
+ const types=Object.entries(t.byType||{}).map(([k,o])=>[k,o.v,`${o.n} طلب · ${fmt(o.v)}`]);
+ const items=(t.items||[]).map(([n,o])=>[n,o.v,`${fmt(o.q)} · ${fmt(o.v)}`]);
+ const hrs=t.hours||Array(24).fill(0),mh=Math.max(1,...hrs);
+ const days=(x.days||[]).slice().reverse().map(d=>[d.d.slice(5),d.t,`${d.n} طلب · ${fmt(d.t)}`]);
+ $('#m').innerHTML=`<div class="upd">آخر تحديث من الكاشير: ${ago<1?'دلوقتي':ago<60?'من '+ago+' دقيقة':hm(x.at)} · ${esc(t.d||'')}</div>
+ <div class="hero"><span>مبيعات النهارده</span><b>${(+t.total||0).toFixed(2)} ${c}</b></div>
+ <div class="grid"><div class="box"><span>الطلبات</span><b>${t.n||0}</b></div><div class="box"><span>متوسط الطلب</span><b>${fmt(t.n?t.total/t.n:0)}</b></div><div class="box"><span>كاش</span><b>${fmt(t.cash)}</b></div><div class="box"><span>فيزا وتحويل</span><b>${fmt(t.card)}</b></div><div class="box"><span>الخصومات</span><b>${fmt(t.disc)}</b></div><div class="box"><span>فواتير ملغية</span><b>${t.voids||0}</b></div><div class="box"><span>طاولات مفتوحة</span><b>${x.open?x.open.n:0}</b></div><div class="box"><span>قيمة الطاولات المفتوحة</span><b>${fmt(x.open?x.open.v:0)}</b></div></div>
+ ${x.shift?`<div class="msg">الوردية المفتوحة: <b>${esc(x.shift.c)}</b> من ${hm(x.shift.at)} · مبيعاتها ${fmt(x.shift.total)} · المفروض في الدرج ${fmt(x.shift.exp)} ${c}</div>`:''}
+ <h2>المبيعات بالساعة</h2><div class="hours">${hrs.map((v,i)=>`<div title="${i}:00 · ${fmt(v)}" style="height:${v/mh*100}%"></div>`).join('')}</div><div class="hl"><span>12 ص</span><span>6 ص</span><span>12 م</span><span>6 م</span><span>11 م</span></div>
+ <h2>حسب نوع الطلب</h2>${types.length?bars(types):'<p class="upd">مفيش مبيعات لسه النهارده.</p>'}
+ <h2>أكتر الأصناف بيعًا النهارده</h2>${items.length?bars(items):'<p class="upd">مفيش مبيعات لسه النهارده.</p>'}
+ <h2>آخر 14 يوم</h2>${bars(days)}
+ ${(x.shifts||[]).length?`<h2>ورديات اتقفلت النهارده</h2><table><tr><th>الكاشير</th><th>من</th><th>إلى</th><th>المبيعات</th><th>الفرق</th></tr>${x.shifts.map(s=>`<tr><td>${esc(s.c)}</td><td>${hm(s.at)}</td><td>${hm(s.end)}</td><td>${fmt(s.total)}</td><td style="color:${s.diff<0?'var(--acc)':'inherit'}">${fmt(s.diff)}</td></tr>`).join('')}</table>`:''}`;
+}
+async function load(){
+ if(!P||!K||!SK){$('#m').innerHTML='<div class="msg">اللينك ناقص. خد لينك صاحب المطعم من إعدادات برنامج T2+.</div>';return}
+ try{
+  const r=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(P)}/databases/(default)/documents/t2shops/${encodeURIComponent(SK)}?key=${encodeURIComponent(K)}`,{cache:'no-store'});
+  if(r.status===404){$('#m').innerHTML='<div class="msg">لسه مفيش ملخص اتبعت من الكاشير. دوس «ابعت الملخص للموبايل دلوقتي» من إعدادات T2+.</div>';return}
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();render(JSON.parse(j.fields.data.stringValue));
+ }catch(e){$('#m').innerHTML='<div class="msg">مقدرتش أجيب التقرير دلوقتي. اتأكد من النت وجرب تاني.</div>'}
+}
+$('#rf').addEventListener('click',load);
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>

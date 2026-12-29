@@ -3,7 +3,7 @@ name: Build Windows installer
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'icon.png', 'fonts/**', 'desktop/**', '.github/workflows/windows.yml']
+    paths: ['index.html', 'owner.html', 'icon.png', 'fonts/**', 'desktop/**', '.github/workflows/windows.yml']
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p desktop/app/fonts
-          cp index.html icon.png desktop/app/
+          cp index.html owner.html icon.png desktop/app/
           cp fonts/*.woff2 desktop/app/fonts/
       - name: Install
         working-directory: desktop

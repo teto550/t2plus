@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T2+ تقارير صاحب المطعم</title>
 <meta name="description" content="تقرير مبيعات المطعم على الموبايل من برنامج كاشير T2+.">
-<meta name="claude:search" content="A phone page for a restaurant owner that shows today's sales from the T2+ cashier: total, orders, cash and card, open tables, the busiest hours, top items and the last two weeks. It refreshes every minute.">
+<meta name="claude:search" content="A phone page for a restaurant owner that shows today's sales from the T2+ cashier: a plain Arabic summary of the day, total, orders, cash and card, waste, cash still with delivery drivers, low stock, the busiest hours, top items and the last two weeks. It refreshes every minute.">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:T2Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
@@ -38,6 +38,9 @@ h2{font-size:17px;margin:18px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:14px;background:var(--pan);border-radius:14px;overflow:hidden}
 td,th{padding:8px;border-bottom:1px solid var(--ln);text-align:start}
 .msg{background:var(--pan);border-radius:14px;padding:16px;border:1px solid var(--ln)}
+.day{background:var(--pan);border-radius:14px;padding:12px 16px;border:1px solid var(--ln);line-height:1.9;margin-bottom:12px}.day p{margin:2px 0}
+.warn{border-color:var(--acc)}.warn b{color:var(--acc)}
+.share{display:flex;gap:8px;margin:-4px 0 12px}.share a,.share button{flex:1;text-align:center;background:var(--pan);color:var(--ink);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:10px;font:inherit;font-weight:700;text-decoration:none}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
@@ -62,7 +65,9 @@ function render(x){
  const days=(x.days||[]).slice().reverse().map(d=>[d.d.slice(5),d.t,`${d.n} طلب · ${fmt(d.t)}`]);
  $('#m').innerHTML=`<div class="upd">آخر تحديث من الكاشير: ${ago<1?'دلوقتي':ago<60?'من '+ago+' دقيقة':hm(x.at)} · ${esc(t.d||'')}</div>
  <div class="hero"><span>مبيعات النهارده</span><b>${(+t.total||0).toFixed(2)} ${c}</b></div>
- <div class="grid"><div class="box"><span>الطلبات</span><b>${t.n||0}</b></div><div class="box"><span>متوسط الطلب</span><b>${fmt(t.n?t.total/t.n:0)}</b></div><div class="box"><span>كاش</span><b>${fmt(t.cash)}</b></div><div class="box"><span>فيزا وتحويل</span><b>${fmt(t.card)}</b></div><div class="box"><span>الخصومات</span><b>${fmt(t.disc)}</b></div><div class="box"><span>فواتير ملغية</span><b>${t.voids||0}</b></div><div class="box"><span>طاولات مفتوحة</span><b>${x.open?x.open.n:0}</b></div><div class="box"><span>قيمة الطاولات المفتوحة</span><b>${fmt(x.open?x.open.v:0)}</b></div></div>
+ ${(x.text||[]).length?`<h2 style="margin-top:4px">ملخص اليوم</h2><div class="day">${x.text.map(l=>`<p>${esc(l)}</p>`).join('')}</div><div class="share"><a href="https://wa.me/?text=${encodeURIComponent((x.shop||'')+'\n'+x.text.join('\n'))}" target="_blank" rel="noopener">ابعته على واتساب</a><button id="cp">نسخ</button></div>`:''}
+ <div class="grid"><div class="box"><span>الطلبات</span><b>${t.n||0}</b></div><div class="box"><span>متوسط الطلب</span><b>${fmt(t.n?t.total/t.n:0)}</b></div><div class="box"><span>كاش</span><b>${fmt(t.cash)}</b></div><div class="box"><span>فيزا وتحويل</span><b>${fmt(t.card)}</b></div><div class="box"><span>الخصومات</span><b>${fmt(t.disc)}</b></div><div class="box"><span>فواتير ملغية</span><b>${t.voids||0}</b></div><div class="box"><span>طاولات مفتوحة</span><b>${x.open?x.open.n:0}</b></div><div class="box"><span>قيمة الطاولات المفتوحة</span><b>${fmt(x.open?x.open.v:0)}</b></div>${x.v>=2?`<div class="box${x.waste>0?' warn':''}"><span>الهدر</span><b>${fmt(x.waste)}</b></div><div class="box${x.drv>0?' warn':''}"><span>مع الطيارين لسه</span><b>${fmt(x.drv)}</b></div><div class="box"><span>زيادة من الاقتراحات</span><b>${fmt(x.up&&x.up.v)}</b></div><div class="box"><span>مرتجعات</span><b>${fmt(x.refunds)}</b></div>`:''}</div>
+ ${(x.low||[]).length?`<h2>خامات قربت تخلص</h2><table><tr><th>الخامة</th><th>فاضل</th></tr>${x.low.map(([n,q,u])=>`<tr><td>${esc(n)}</td><td style="color:var(--acc);font-weight:700">${fmt(q)} ${esc(u)}</td></tr>`).join('')}</table>`:''}
  ${x.shift?`<div class="msg">الوردية المفتوحة: <b>${esc(x.shift.c)}</b> من ${hm(x.shift.at)} · مبيعاتها ${fmt(x.shift.total)} · المفروض في الدرج ${fmt(x.shift.exp)} ${c}</div>`:''}
  <h2>المبيعات بالساعة</h2><div class="hours">${hrs.map((v,i)=>`<div title="${i}:00 · ${fmt(v)}" style="height:${v/mh*100}%"></div>`).join('')}</div><div class="hl"><span>12 ص</span><span>6 ص</span><span>12 م</span><span>6 م</span><span>11 م</span></div>
  <h2>حسب نوع الطلب</h2>${types.length?bars(types):'<p class="upd">مفيش مبيعات لسه النهارده.</p>'}
@@ -76,7 +81,7 @@ async function load(){
   const r=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(P)}/databases/(default)/documents/t2shops/${encodeURIComponent(SK)}?key=${encodeURIComponent(K)}`,{cache:'no-store'});
   if(r.status===404){$('#m').innerHTML='<div class="msg">لسه مفيش ملخص اتبعت من الكاشير. دوس «ابعت الملخص للموبايل دلوقتي» من إعدادات T2+.</div>';return}
   if(!r.ok)throw new Error(r.status);
-  const j=await r.json();render(JSON.parse(j.fields.data.stringValue));
+  const j=await r.json(),x=JSON.parse(j.fields.data.stringValue);render(x);const cb=$('#cp');if(cb)cb.onclick=()=>{const t=(x.shop||'')+'\n'+x.text.join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cb.textContent='اتنسخ'},()=>{cb.textContent='مقدرتش أنسخ'})};
  }catch(e){$('#m').innerHTML='<div class="msg">مقدرتش أجيب التقرير دلوقتي. اتأكد من النت وجرب تاني.</div>'}
 }
 $('#rf').addEventListener('click',load);

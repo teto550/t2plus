@@ -108,6 +108,7 @@ body.edit .it:not(.blank),body.edit .cat{touch-action:none;cursor:grab}
 #status b{color:#fff;font-weight:700}
 #status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf6d;margin-inline-end:4px}#status .dot.off{background:#e0a227}#status .sp{flex:1}
 .kbd{font-size:11px;opacity:.7;margin-inline-start:4px;font-weight:600}
+#demoRib{position:fixed;bottom:34px;left:10px;z-index:60;background:#e9a23b;color:#141210;font-weight:800;padding:4px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;font-size:14px}
 .upsell{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;background:color-mix(in srgb,var(--ok) 12%,transparent);border-top:1px solid var(--ln);font-size:13px}
 .upsell b{font-weight:800}.upsell button{min-height:36px;padding:2px 10px;font-size:14px;background:var(--pan);border:1px solid var(--ok)}
 .upsell button small{color:var(--mut);margin-inline-start:4px}.upsell [data-upx]{border-color:var(--ln);margin-inline-start:auto}
@@ -239,6 +240,7 @@ table.list button{min-height:36px;font-size:13px;padding:4px 10px}
    <button id="hShift"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>الوردية</span></button>
    <button id="hDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M9 15.5h6M5 11l2-6h10l2 6"/></svg><span>فتح الدرج</span></button>
    <button id="hLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>قفل</span></button>
+   <button id="hDemo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg><span>ابدأ التجربة من الأول</span></button>
    <button id="hFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>ملء الشاشة</span></button>
   </header>
   <div id="bar"><span>وضع الترتيب: اسحب أي زرار لمكان تاني، دوس عليه تعدّله، ودوس + في أي خانة فاضية تضيف زرار. علامة ✎ على القسم تعدّله.</span><span class="sp" style="flex:1"></span><button id="bDone">خلصت</button></div>
@@ -256,7 +258,7 @@ table.list button{min-height:36px;font-size:13px;padding:4px 10px}
  </main>
  <footer id="status"></footer>
 </div>
-<div id="login"><div class="card"><div class="logo">T2<b style="color:var(--acc)">+</b></div><h2 id="lgShop" style="margin:6px 0 0;font-size:20px"></h2><p class="note">اكتب الكود بتاعك علشان تدخل</p><input id="lgPin" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كود الدخول"><p class="note" id="lgErr" style="color:var(--acc);min-height:20px"></p><div class="ppad"><button data-lk="7" tabindex="-1">7</button><button data-lk="8" tabindex="-1">8</button><button data-lk="9" tabindex="-1">9</button><button data-lk="4" tabindex="-1">4</button><button data-lk="5" tabindex="-1">5</button><button data-lk="6" tabindex="-1">6</button><button data-lk="1" tabindex="-1">1</button><button data-lk="2" tabindex="-1">2</button><button data-lk="3" tabindex="-1">3</button><button data-lk="⌫" tabindex="-1">⌫</button><button data-lk="0" tabindex="-1">0</button><button data-lk="دخول" tabindex="-1">دخول</button></div><p class="hint" style="margin-top:12px">الكود الأول للمدير 1234 لو ما اتغيرش.</p></div></div>
+<div id="login"><div class="card"><div class="logo">T2<b style="color:var(--acc)">+</b></div><h2 id="lgShop" style="margin:6px 0 0;font-size:20px"></h2><p class="note">اكتب الكود بتاعك علشان تدخل</p><input id="lgPin" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كود الدخول"><p class="note" id="lgErr" style="color:var(--acc);min-height:20px"></p><div class="ppad"><button data-lk="7" tabindex="-1">7</button><button data-lk="8" tabindex="-1">8</button><button data-lk="9" tabindex="-1">9</button><button data-lk="4" tabindex="-1">4</button><button data-lk="5" tabindex="-1">5</button><button data-lk="6" tabindex="-1">6</button><button data-lk="1" tabindex="-1">1</button><button data-lk="2" tabindex="-1">2</button><button data-lk="3" tabindex="-1">3</button><button data-lk="⌫" tabindex="-1">⌫</button><button data-lk="0" tabindex="-1">0</button><button data-lk="دخول" tabindex="-1">دخول</button></div><p class="hint" id="lgHint" style="margin-top:12px">الكود الأول للمدير 1234 لو ما اتغيرش.</p></div></div>
 <div class="ov" id="dlg"><div class="box" id="dlgBox"></div></div>
 <div class="ov" id="ask"><div class="box sm" id="askBox"></div></div>
 <div id="toast"></div>
@@ -277,7 +279,8 @@ const txtOn=h=>{const n=parseInt(col(h).slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
 const okImg=s=>typeof s==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)?s:'';
 const COLORS=['#2e9e5b','#1f7a4d','#e9a23b','#d9822b','#c8371e','#c2417a','#7c4dbd','#2563a8','#3b82c4','#0f8b8d','#6b655e','#141210'];
 const TYPES=['صالة','تيك أواي','دليفري'];
-const K='t2plus_v1';
+const DEMO=false;
+const K=DEMO?'t2plus_demo':'t2plus_v1';
 const DEF={shop:'مطعم T2+',addr:'',phone:'',footer:'شكرًا لزيارتكم',cashier:'',pin:'1234',cur:'ج.م',tax:0,svc:0,svcDine:true,delFee:15,cols:4,rows:5,fav:8,scale:100,paper:80,autoPrint:true,kitchen:false,daily:true,pinReports:true,pinDisc:false,notes:'بدون بصل، حار، زيادة صلصة، بدون شطة',theme:'light',printer:'',kprinter:'',silent:true,copies:1,drawer:true,logo:'',requireShift:true,login:true,pinClear:true,tables:12,drivers:'',cloud:false,fbProject:'t2plus-d20c5',fbKey:'AIzaSyBGC42fZt46iLP4f1LzgAKAwMhbvepQkM8',shopKey:'',upOn:true,upCat:'',drvFee:false};
 const VER='1.5.0';let updVer='';
 const D=window.t2&&window.t2.desktop?window.t2:null;
@@ -304,7 +307,20 @@ function seed(){
  const stock=[['عيش سوري','رغيف',120,30,2],['فراخ شاورما','كيلو',8,2,180],['لحمة مفرومة','كيلو',5,1.5,380],['بطاطس','كيلو',15,4,20],['بيبسي كانز','علبة',48,12,12],['أرز','كيلو',20,5,35],['مكرونة','كيلو',15,4,30]].map((r,i)=>({id:'s'+(i+1),name:r[0],unit:r[1],qty:r[2],min:r[3],cost:r[4]}));
  const R=(n,rec,up)=>{const it=items.find(x=>x.name===n);if(it){it.rec=rec.map(([s,q])=>({s,q}));if(up)it.up=up.map(u=>items.find(x=>x.name===u)?.id).filter(Boolean)}};
  R('شاورما فراخ',[['s1',1],['s2',0.15]],['بيبسي']);R('برجر',[['s1',1],['s3',0.15],['s4',0.1]],['بيبسي']);R('حواوشي سادة',[['s1',1],['s3',0.12]]);R('بيبسي',[['s5',1]]);R('كشري',[['s6',0.08],['s7',0.08]]);
- return {v:1,settings:{...DEF,upCat:'c5'},stock,cats,items,sales:[],held:[],seq:{day:'',n:0},cur:null,shift:null,shifts:[],users:[{id:'u1',name:'المدير',pin:'1234',role:'manager'}],log:[],customers:[],tabs:{}};
+ if(DEMO){R('كشري لحمة',[['s6',0.08],['s7',0.08],['s3',0.08]]);R('شاورما لحمة',[['s1',1],['s3',0.15]],['بيبسي']);R('كريب فراخ',[['s2',0.12]],['عصير مانجا'])}
+ const dm=DEMO?demoData(items):{sales:[],customers:[]};
+ return {v:1,settings:{...DEF,upCat:'c5',...(DEMO?{shop:'مطعم التجربة',addr:'شارع التجربة، القاهرة',phone:'0100 000 0000',drivers:'أحمد، محمود، سامح',requireShift:false,tables:12,cloud:false,fbProject:'',fbKey:''}:{})},stock,cats,items,sales:dm.sales,held:[],seq:{day:'',n:0},cur:null,shift:null,shifts:[],users:[{id:'u1',name:'المدير',pin:'1234',role:'manager'},...(DEMO?[{id:'u2',name:'كريم',pin:'1111',role:'cashier'}]:[])],log:[],customers:dm.customers,tabs:{}};
+}
+function demoData(items){
+ const sales=[],sell=items.filter(i=>i.cat!=='fav'&&i.type!=='cat'),pick=a=>a[Math.floor(Math.random()*a.length)];
+ const custs=[['01011111111','أستاذ سامي','مدينة نصر'],['01022222222','مدام هبة','المعادي'],['01033333333','كابتن وليد','الدقي']];
+ for(let k=7;k>=1;k--){const d=new Date();d.setDate(d.getDate()-k);const day=ymd(d);let no=0;
+  for(let j=0;j<12+Math.floor(Math.random()*10);j++){const at=new Date(d);at.setHours(12+Math.floor(Math.random()*10),Math.floor(Math.random()*60),0,0);
+   const lines=[];for(let m=0;m<1+Math.floor(Math.random()*3);m++){const it=pick(sell),sz=it.sizes.length?it.sizes[1]||it.sizes[0]:null;lines.push({id:uid(),itemId:it.id,cat:it.cat,name:it.name,unit:sz?sz.p:it.price,opts:sz?sz.n:'',qty:1+Math.floor(Math.random()*2),note:''})}
+   const type=pick(TYPES),sub=lines.reduce((a,l)=>a+l.unit*l.qty,0),del=type==='دليفري'?15:0,c=type==='دليفري'?pick(custs):null;
+   sales.push({id:uid(),no:++no,at:at.getTime(),day,lines,type,table:type==='صالة'?String(1+Math.floor(Math.random()*12)):'',cust:c?{phone:c[0],name:c[1],addr:c[2]}:{name:'',phone:'',addr:''},driver:c?pick(['أحمد','محمود','سامح']):'',disc:0,sub,svc:0,tax:0,del,total:sub+del,method:Math.random()<.7?'كاش':'فيزا',paid:sub+del,change:0,cashier:'المدير',shift:'',void:false})}}
+ sales.sort((a,b)=>a.at-b.at);
+ return {sales,customers:custs.map(([phone,name,addr])=>({phone,name,addr,n:2,total:300,last:Date.now()-864e5}))};
 }
 let mem=null;
 function load(){try{const t=localStorage.getItem(K);return t?JSON.parse(t):mem}catch(e){return mem}}
@@ -315,7 +331,7 @@ function fix(o){
  o.settings={...DEF,...(o.settings||{})};
  o.sales=Array.isArray(o.sales)?o.sales:[];o.held=Array.isArray(o.held)?o.held:[];
  o.seq=o.seq||{day:'',n:0};o.shift=o.shift&&o.shift.id?o.shift:null;o.shifts=Array.isArray(o.shifts)?o.shifts:[];o.users=Array.isArray(o.users)&&o.users.length?o.users:[{id:'u1',name:'المدير',pin:String(o.settings.pin||'1234'),role:'manager'}];if(!o.users.some(u=>u.role==='manager'))o.users[0].role='manager';o.log=Array.isArray(o.log)?o.log:[];o.customers=Array.isArray(o.customers)?o.customers:[];o.tabs=o.tabs&&typeof o.tabs==='object'?o.tabs:{};if(o.cur&&!o.cur.oid)o.cur.oid=uid();Object.values(o.tabs).forEach(t=>{if(!t.oid)t.oid=uid()});if(o.shift&&!Array.isArray(o.shift.outs))o.shift.outs=[];
- if(!o.settings.fbProject){o.settings.fbProject=DEF.fbProject;if(!o.settings.fbKey)o.settings.fbKey=DEF.fbKey}
+ if(DEMO){o.settings.cloud=false;o.settings.fbProject='';o.settings.fbKey=''}else if(!o.settings.fbProject){o.settings.fbProject=DEF.fbProject;if(!o.settings.fbKey)o.settings.fbKey=DEF.fbKey}
  o.stock=Array.isArray(o.stock)?o.stock:[];o.stock.forEach(x=>{x.qty=+x.qty||0;x.min=+x.min||0;x.cost=+x.cost||0});o.moves=Array.isArray(o.moves)?o.moves:[];o.drvSet=Array.isArray(o.drvSet)?o.drvSet:[];o.upst=o.upst&&typeof o.upst==='object'?o.upst:{};if(!o.drvFrom)o.drvFrom=Date.now();
  o.items.forEach(i=>{i.rec=Array.isArray(i.rec)?i.rec:[];i.up=Array.isArray(i.up)?i.up:[];i.sizes=Array.isArray(i.sizes)?i.sizes:[];i.extras=Array.isArray(i.extras)?i.extras:[];i.type=['page','add','cat'].includes(i.type)?i.type:'page';i.price=+i.price||0;i.pos=+i.pos||0});
  return o;
@@ -457,7 +473,7 @@ function renderStatus(){
  <span>الطابعة: <b>${D?(st.printer?esc(st.printer):'مش متحددة'):'من المتصفح'}</b>${lastPrintErr?' · <b style="color:#ff8a70">'+esc(lastPrintErr)+'</b>':''}</span>
  ${D?`<span>آخر نسخة احتياطية: <b>${lastBkOk?hm(new Date(lastBkOk)):'لسه'}</b></span>`:''}
  ${updVer?`<button data-upd style="min-height:26px;padding:2px 10px;font-size:12px;background:var(--ok);color:#fff">تحديث ${esc(updVer)} جاهز، سطّبه دلوقتي</button>`:''}
- <span class="sp"></span><span>اكتب اسم الصنف للبحث · Enter تأكيد · Esc رجوع · F2 كاش · F3 فيزا · F4 تعليق · F6 الطاولات · F7 الطيارين · F8 مطبخ · F9 الاقتراح</span><span>T2+ ${VER}${D?' ويندوز':''}</span>`;
+ <span class="sp"></span><span>اكتب اسم الصنف للبحث · Enter تأكيد · Esc رجوع · F2 كاش · F3 فيزا · F4 تعليق · F6 الطاولات · F7 الطيارين · F8 مطبخ · F9 الاقتراح</span><span>T2+ ${VER}${D?' ويندوز':''}${DEMO?' · نسخة تجريبية':''}</span>`;
 }
 addEventListener('online',()=>renderStatus());addEventListener('offline',()=>renderStatus());
 function autoBackup(force){
@@ -888,7 +904,7 @@ function kitchenHTML(s){
 }
 function docHTML(html){
  const st=S.settings,w=+st.paper===58?'48mm':'72mm';
- return `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>T2+</title><style>@page{size:${+st.paper===58?58:80}mm auto;margin:0}html,body{background:#fff}body{margin:0;padding:2mm 3mm 6mm;width:${w};font:13px/1.4 Tahoma,Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact}h1{font-size:19px;text-align:center;margin:0 0 2px}table{width:100%;border-collapse:collapse}td,th{padding:2px 0;text-align:right;vertical-align:top}th{border-bottom:1px solid #000;font-size:12px}.n{text-align:left;white-space:nowrap}.c{text-align:center}hr{border:0;border-top:1px dashed #000;margin:5px 0}.big{font-size:16px;font-weight:700}.huge{font-size:26px;font-weight:700;text-align:center}small{font-size:11px}img{display:block;margin:0 auto 4px}</style></head><body>${html}</body></html>`;
+ return `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>T2+</title><style>@page{size:${+st.paper===58?58:80}mm auto;margin:0}html,body{background:#fff}body{margin:0;padding:2mm 3mm 6mm;width:${w};font:13px/1.4 Tahoma,Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact}h1{font-size:19px;text-align:center;margin:0 0 2px}table{width:100%;border-collapse:collapse}td,th{padding:2px 0;text-align:right;vertical-align:top}th{border-bottom:1px solid #000;font-size:12px}.n{text-align:left;white-space:nowrap}.c{text-align:center}hr{border:0;border-top:1px dashed #000;margin:5px 0}.big{font-size:16px;font-weight:700}.huge{font-size:26px;font-weight:700;text-align:center}small{font-size:11px}img{display:block;margin:0 auto 4px}</style></head><body>${DEMO?'<div class="big c">*** نسخة تجريبية ***</div>':''}${html}${DEMO?'<div class="big c">*** نسخة تجريبية، مش فاتورة حقيقية ***</div>':''}</body></html>`;
 }
 async function printDoc(html,kind='receipt'){
  const st=S.settings,full=docHTML(html);
@@ -1100,7 +1116,7 @@ document.addEventListener('pointerup',endDrag);
 document.addEventListener('pointercancel',()=>{if(drag&&drag.on){drag.g.remove();drag.b.classList.remove('dragging');$$('.over').forEach(x=>x.classList.remove('over'))}drag=null});
 
 /* ---------- settings ---------- */
-const SF=[['#','بيانات المطعم والفاتورة'],['shop','اسم المطعم','text'],['phone','التليفون','text'],['addr','العنوان','text','wide'],['footer','آخر سطر في الفاتورة','text','wide'],['cashier','اسم الكاشير','text'],
+const SF0=[['#','بيانات المطعم والفاتورة'],['shop','اسم المطعم','text'],['phone','التليفون','text'],['addr','العنوان','text','wide'],['footer','آخر سطر في الفاتورة','text','wide'],['cashier','اسم الكاشير','text'],
  ['#','الطابعة ودرج الفلوس'],['printer','طابعة الفواتير','printer'],['kprinter','طابعة المطبخ (لو مختلفة)','printer'],['paper','عرض ورق الطابعة','sel',[['80','80 مم'],['58','58 مم']]],['copies','عدد نسخ الفاتورة','num'],['silent','اطبع على طول من غير ما يسأل','chk'],['autoPrint','اطبع الفاتورة أول ما الدفع يتم','chk'],['kitchen','اطبع ورقة للمطبخ مع الدفع','chk'],['drawer','افتح الدرج بعد الدفع كاش','chk'],
  ['#','الحسابات'],['cur','العملة','text'],['delFee','مصاريف التوصيل الافتراضية','num'],['tax','ضريبة %','num'],['svc','خدمة %','num'],['svcDine','الخدمة على طلبات الصالة بس','chk'],['daily','رقم الطلب يبدأ من 1 كل يوم','chk'],
  ['#','الشاشة'],['theme','شكل الشاشة','sel',[['light','فاتح'],['dark','غامق'],['auto','حسب الجهاز']]],['cols','عدد أعمدة الأزرار','num'],['rows','عدد صفوف الأزرار','num'],['fav','عدد خانات الشريط السريع (0 يخفيه)','num'],['scale','حجم الخط %','num'],['notes','ملاحظات المطبخ السريعة (افصل بفاصلة)','text','wide'],
@@ -1108,6 +1124,7 @@ const SF=[['#','بيانات المطعم والفاتورة'],['shop','اسم �
  ['#','الطاولات والدليفري'],['tables','عدد الطاولات (0 يخفي الطاولات)','num'],['drivers','أسماء الطيارين (افصل بفاصلة)','text','wide'],['drvFee','الطيار بياخد مصاريف التوصيل لنفسه','chk'],
  ['#','اقتراح إضافات للكاشير'],['upOn','اعرض اقتراحات على الكاشير وهو بياخد الطلب','chk'],['upCat','لو الطلب مفيهوش حاجة من القسم ده اقترحه','cat'],
  ['#','تقارير على موبايل صاحب المطعم'],['cloud','ابعت ملخص المبيعات للموبايل','chk'],['fbProject','Firebase Project ID','text'],['fbKey','Firebase Web API Key','text']];
+const SF=DEMO?SF0.slice(0,SF0.findIndex(x=>x[0]==='#'&&x[1].includes('موبايل'))):SF0;
 async function settingsDlg(){
  if(!await askPin('الإعدادات'))return;
  const st=S.settings,kb_=Math.round(JSON.stringify(S).length/1024);let logo=st.logo||'';
@@ -1115,7 +1132,7 @@ async function settingsDlg(){
  modal(`<h2>الإعدادات</h2><div class="frm">${f}
   <div class="fld wide"><div class="sw"><button type="button" data-tp>جرّب الطباعة</button><button type="button" data-td>جرّب فتح الدرج</button>${D?'<button type="button" data-bkf>افتح فولدر النسخ الاحتياطية</button>':''}</div>${D?'':'<span class="note">الطباعة المباشرة وفتح الدرج والنسخ الاحتياطي التلقائي شغالين في نسخة الويندوز. في المتصفح الطباعة بتفتح نافذة الطباعة العادية.</span>'}</div>
   <div class="fld wide">لوجو المطعم على الفاتورة<div class="sw">${okImg(st.logo)?`<img class="logo-prev" src="${okImg(st.logo)}" alt="">`:''}<input id="s-logo" type="file" accept="image/*" style="flex:1">${okImg(st.logo)?'<button type="button" data-nologo>شيل اللوجو</button>':''}</div></div>
-  <div class="fld wide"><div class="sw"><button type="button" data-users>الكاشيرية والأكواد (${S.users.length})</button><button type="button" data-cloudtest>ابعت الملخص للموبايل دلوقتي</button><button type="button" data-ownerlink>لينك صاحب المطعم</button></div><span class="note">الملخص بيتبعت لما يكون فيه نت بس، وبيبعت أرقام المبيعات من غير بيانات العملاء.</span></div>
+  <div class="fld wide"><div class="sw"><button type="button" data-users>الكاشيرية والأكواد (${S.users.length})</button>${DEMO?'</div><span class="note">تقارير الموبايل لصاحب المطعم موجودة في النسخة الكاملة.</span></div>':`<button type="button" data-cloudtest>ابعت الملخص للموبايل دلوقتي</button><button type="button" data-ownerlink>لينك صاحب المطعم</button></div><span class="note">الملخص بيتبعت لما يكون فيه نت بس، وبيبعت أرقام المبيعات من غير بيانات العملاء.</span></div>`}
   <h3>نسخة احتياطية</h3><p class="note wide" style="margin:0">كل البيانات (الأزرار والأقسام والمبيعات) محفوظة في المتصفح على الجهاز ده بس، وحجمها دلوقتي حوالي ${kb_} KB. نزّل نسخة كل فترة، وبيها تنقل الإعداد لجهاز تاني.</p>
   <div class="fld wide"><div class="sw"><button type="button" data-exp>تنزيل نسخة (ملف)</button><button type="button" data-cp>نسخ النسخة كنص</button><button type="button" data-cfg>تنزيل الأزرار بس من غير مبيعات</button></div></div>
   <label class="wide">رجّع نسخة من ملف<input id="s-imp" type="file" accept=".json,application/json"></label>
@@ -1198,6 +1215,7 @@ function summary(){
 }
 let lastPush=0,pushT=null;
 function cloudPush(force,report){
+ if(DEMO){if(report)toast('تقارير الموبايل مش شغالة في النسخة التجريبية');return}
  const st=S.settings;if(!st.cloud||!st.fbProject||!st.fbKey||!st.shopKey)return;
  if(!force&&Date.now()-lastPush<60e3){clearTimeout(pushT);pushT=setTimeout(()=>cloudPush(true),60e3);return}
  if(!navigator.onLine){if(report)toast('مفيش نت دلوقتي، الملخص هيتبعت لما النت يرجع');return}
@@ -1222,6 +1240,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='hStock')return stockDlg();
  if(b.id==='hDrv')return driversDlg();
  if(b.id==='hLock')return lockNow();
+ if(b.id==='hDemo'){if(await ask('ترجّع النسخة التجريبية زي ما كانت أول مرة؟ كل اللي جربته هيتمسح.','ابدأ من الأول',true)){try{localStorage.removeItem(K)}catch(x){}mem=null;location.reload()}return}
  if(b.hasAttribute('data-upd')&&D){if(await ask('تسطّب التحديث دلوقتي؟ البرنامج هيقفل ويفتح تاني، وكل البيانات هتفضل زي ما هي.','سطّب التحديث')){autoBackup(true);setTimeout(()=>D.installUpdate(),700)}return}
  if(b.id==='hShift')return shiftDlg();
  if(b.id==='hDrawer'){const m=await askPin('فتح الدرج من غير بيع');if(!m)return;if(await drawer()){toast('الدرج اتفتح');logA('فتح الدرج',`موافقة ${m.name}`);if(S.shift){S.shift.drawers=(S.shift.drawers||0)+1;save()}}return}
@@ -1271,6 +1290,7 @@ document.addEventListener('keydown',e=>{
  else if((e.key==='+'||e.key==='=')&&sel)lineTool('plus');
  else if(e.key==='-'&&sel)lineTool('minus');
 });
+if(DEMO){$('#hDemo').hidden=false;document.body.classList.add('demo');const r=document.createElement('div');r.id='demoRib';r.textContent='نسخة تجريبية';document.body.append(r);$('#lgHint').innerHTML='نسخة تجريبية · كود المدير <b>1234</b> · كود الكاشير <b>1111</b>'}
 if(!S.settings.login)meId=(S.users.find(isMgr)||S.users[0]).id;
 renderAll();clock();
 if(!load())save();

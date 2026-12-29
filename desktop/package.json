@@ -1,7 +1,7 @@
 {
   "name": "t2plus",
   "productName": "T2+",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "T2+ restaurant cashier (POS)",
   "author": "teto550",
   "main": "main.js",

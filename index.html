@@ -167,7 +167,8 @@ body.edit .it:not(.blank),body.edit .cat{touch-action:none;cursor:grab}
 .qty b{font-size:34px;min-width:60px;text-align:center}
 .paybig{font-size:42px;font-weight:800;color:var(--acc);text-align:center;line-height:1.1}
 .paygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.ppad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ppad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}
+.pinf{-webkit-text-security:disc;text-security:disc;font-family:monospace}
 .ppad button{min-height:52px;font-size:22px}
 .chg{font-size:30px;font-weight:800;text-align:center;padding:8px;border-radius:12px;background:var(--cell)}
 .meth{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -244,7 +245,7 @@ table.list button{min-height:36px;font-size:13px;padding:4px 10px}
  </main>
  <footer id="status"></footer>
 </div>
-<div id="login"><div class="card"><div class="logo">T2<b style="color:var(--acc)">+</b></div><h2 id="lgShop" style="margin:6px 0 0;font-size:20px"></h2><p class="note">اكتب الكود بتاعك علشان تدخل</p><input id="lgPin" type="password" inputmode="numeric" autocomplete="off" aria-label="كود الدخول"><p class="note" id="lgErr" style="color:var(--acc);min-height:20px"></p><div class="ppad"><button data-lk="7" tabindex="-1">7</button><button data-lk="8" tabindex="-1">8</button><button data-lk="9" tabindex="-1">9</button><button data-lk="4" tabindex="-1">4</button><button data-lk="5" tabindex="-1">5</button><button data-lk="6" tabindex="-1">6</button><button data-lk="1" tabindex="-1">1</button><button data-lk="2" tabindex="-1">2</button><button data-lk="3" tabindex="-1">3</button><button data-lk="⌫" tabindex="-1">⌫</button><button data-lk="0" tabindex="-1">0</button><button data-lk="دخول" tabindex="-1">دخول</button></div><p class="hint" style="margin-top:12px">الكود الأول للمدير 1234 لو ما اتغيرش.</p></div></div>
+<div id="login"><div class="card"><div class="logo">T2<b style="color:var(--acc)">+</b></div><h2 id="lgShop" style="margin:6px 0 0;font-size:20px"></h2><p class="note">اكتب الكود بتاعك علشان تدخل</p><input id="lgPin" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كود الدخول"><p class="note" id="lgErr" style="color:var(--acc);min-height:20px"></p><div class="ppad"><button data-lk="7" tabindex="-1">7</button><button data-lk="8" tabindex="-1">8</button><button data-lk="9" tabindex="-1">9</button><button data-lk="4" tabindex="-1">4</button><button data-lk="5" tabindex="-1">5</button><button data-lk="6" tabindex="-1">6</button><button data-lk="1" tabindex="-1">1</button><button data-lk="2" tabindex="-1">2</button><button data-lk="3" tabindex="-1">3</button><button data-lk="⌫" tabindex="-1">⌫</button><button data-lk="0" tabindex="-1">0</button><button data-lk="دخول" tabindex="-1">دخول</button></div><p class="hint" style="margin-top:12px">الكود الأول للمدير 1234 لو ما اتغيرش.</p></div></div>
 <div class="ov" id="dlg"><div class="box" id="dlgBox"></div></div>
 <div class="ov" id="ask"><div class="box sm" id="askBox"></div></div>
 <div id="toast"></div>
@@ -267,7 +268,7 @@ const COLORS=['#2e9e5b','#1f7a4d','#e9a23b','#d9822b','#c8371e','#c2417a','#7c4d
 const TYPES=['صالة','تيك أواي','دليفري'];
 const K='t2plus_v1';
 const DEF={shop:'مطعم T2+',addr:'',phone:'',footer:'شكرًا لزيارتكم',cashier:'',pin:'1234',cur:'ج.م',tax:0,svc:0,svcDine:true,delFee:15,cols:4,rows:5,fav:8,scale:100,paper:80,autoPrint:true,kitchen:false,daily:true,pinReports:true,pinDisc:false,notes:'بدون بصل، حار، زيادة صلصة، بدون شطة',theme:'light',printer:'',kprinter:'',silent:true,copies:1,drawer:true,logo:'',requireShift:true,login:true,pinClear:true,tables:12,drivers:'',cloud:false,fbProject:'',fbKey:'',shopKey:''};
-const VER='1.4.0';let updVer='';
+const VER='1.4.1';let updVer='';
 const D=window.t2&&window.t2.desktop?window.t2:null;
 
 function seed(){
@@ -332,7 +333,7 @@ function askPin(reason='العملية دي'){
  if(S.settings.login&&isMgr(me()))return Promise.resolve(me());
  if(!S.settings.login&&Date.now()<unlockTill)return Promise.resolve(me()||S.users.find(isMgr));
  return new Promise(r=>{askRes=v=>{if(v&&!S.settings.login)unlockTill=Date.now()+5*60e3;r(v||null)};
-  $('#askBox').innerHTML=`<h2 style="font-size:20px">موافقة المدير</h2><p class="note">${esc(reason)} محتاجة كود المدير.</p><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="كود المدير"><p class="note" id="pinErr" style="color:var(--acc)"></p><div class="foot"><span class="sp"></span><button data-a="0">رجوع</button><button class="btn pri" data-a="pin">موافقة</button></div>`;
+  $('#askBox').innerHTML=`<h2 style="font-size:20px">موافقة المدير</h2><p class="note">${esc(reason)} محتاجة كود المدير.</p><input id="pinIn" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كود المدير"><p class="note" id="pinErr" style="color:var(--acc)"></p><div class="foot"><span class="sp"></span><button data-a="0">رجوع</button><button class="btn pri" data-a="pin">موافقة</button></div>`;
   $('#ask').classList.add('show');setTimeout(()=>$('#pinIn')?.focus(),50)})
 }
 $('#ask').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -924,7 +925,7 @@ function usersDlg(){
 }
 function userForm(u){
  const isNew=!u;const d=u?{...u}:{id:uid(),name:'',pin:'',role:'cashier'};
- modal(`<h2>${isNew?'كاشير جديد':'تعديل '+esc(d.name)}</h2><div class="frm"><label>الاسم<input id="uN" value="${esc(d.name)}"></label><label>النوع<select id="uR"><option value="cashier" ${d.role==='cashier'?'selected':''}>كاشير</option><option value="manager" ${d.role==='manager'?'selected':''}>مدير</option></select></label><label>الكود (4 لـ 8 أرقام)<input id="uP" type="password" inputmode="numeric" autocomplete="new-password" placeholder="${isNew?'':'سيبه فاضي لو مش هتغيّره'}"></label><label>اكتب الكود تاني<input id="uP2" type="password" inputmode="numeric" autocomplete="new-password"></label></div><div class="foot"><span class="sp"></span><button data-back>رجوع</button><button class="btn pri" data-sv>حفظ</button></div>`,'sm',e=>{
+ modal(`<h2>${isNew?'كاشير جديد':'تعديل '+esc(d.name)}</h2><div class="frm"><label>الاسم<input id="uN" value="${esc(d.name)}"></label><label>النوع<select id="uR"><option value="cashier" ${d.role==='cashier'?'selected':''}>كاشير</option><option value="manager" ${d.role==='manager'?'selected':''}>مدير</option></select></label><label>الكود (4 لـ 8 أرقام)<input id="uP" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" placeholder="${isNew?'':'سيبه فاضي لو مش هتغيّره'}"></label><label>اكتب الكود تاني<input id="uP2" type="text" class="pinf" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></label></div><div class="foot"><span class="sp"></span><button data-back>رجوع</button><button class="btn pri" data-sv>حفظ</button></div>`,'sm',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-back'))return usersDlg();
   if(!b.hasAttribute('data-sv'))return;

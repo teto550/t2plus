@@ -1,0 +1,49 @@
+{
+  "name": "t2plus",
+  "productName": "T2+",
+  "version": "1.1.0",
+  "description": "T2+ restaurant cashier (POS)",
+  "author": "teto550",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.teto550.t2plus",
+    "productName": "T2+",
+    "copyright": "T2+",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "drawer.ps1",
+        "to": "drawer.ps1"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "T2+",
+      "artifactName": "T2plus-Setup.${ext}"
+    }
+  }
+}

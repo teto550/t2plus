@@ -52,9 +52,9 @@ body.edit .it:not(.blank),body.edit .cat{touch-action:none;cursor:grab}
 .over{outline:4px dashed var(--acc)!important;outline-offset:-2px}
 .ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:scale(1.05);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 #lower{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}
-#pad{display:grid;grid-template-columns:repeat(5,52px);gap:5px}
+#pad{display:grid;grid-template-columns:repeat(4,58px);gap:5px;direction:ltr}
 #pad button{min-height:42px;padding:0;font-size:18px;background:var(--pan);border:1px solid var(--ln)}
-#pad .wide{grid-column:span 2;font-size:14px;background:var(--ink);color:var(--bg)}
+#pad .wide{font-size:13px;line-height:1.1;background:var(--ink);color:var(--bg)}#pad .clr{color:var(--acc)}#pad .sm{font-size:15px;background:var(--cell)}#pad .z{grid-column:span 2}
 #kbshow{grid-column:span 3;display:flex;align-items:center;justify-content:center;background:var(--pan);border:1px solid var(--ln);border-radius:10px;font-weight:800;font-size:18px;min-height:42px}
 #pager{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-weight:700}
 #pager button{background:var(--pan);border:1px solid var(--ln);min-width:56px}
@@ -157,7 +157,7 @@ table.list button{min-height:36px;font-size:13px;padding:4px 10px}
  #order{min-height:70dvh}
  .paygrid,.frm{grid-template-columns:1fr}
  #lower{grid-template-columns:1fr}
- #pad{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #pad{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
@@ -320,8 +320,8 @@ function renderItems(){
  $('#pager').innerHTML=pages>1?`<button data-pg="-1" ${page?'':'disabled'} aria-label="الصفحة اللي قبل">›</button><span>صفحة ${page+1} من ${pages}</span><button data-pg="1" ${page<pages-1?'':'disabled'} aria-label="الصفحة اللي بعد">‹</button>`:'';
 }
 function renderPad(){
- const k=['7','8','9','4','5','6','1','2','3','0','.','⌫'];
- $('#pad').innerHTML=`<div id="kbshow">${kb?esc(kb):'<span style="color:var(--mut);font-size:14px">الكمية</span>'}</div><button class="wide" data-k="qty">كمية للسطر</button>`+k.map(x=>`<button data-k="${x}">${x}</button>`).join('')+`<button data-k="C" style="color:var(--acc)">C</button><button class="wide" data-k="x2" style="background:var(--cell);color:var(--ink)">× 2</button><button class="wide" data-k="x3" style="background:var(--cell);color:var(--ink)">× 3</button>`;
+ const B=(k,t,c='')=>`<button data-k="${k}"${c?` class="${c}"`:''}>${t}</button>`;
+ $('#pad').innerHTML=`<div id="kbshow">${kb?esc(kb):'<span style="color:var(--mut);font-size:14px">الكمية</span>'}</div>${B('C','C','clr')}`+B(7,7)+B(8,8)+B(9,9)+B('⌫','⌫')+B(4,4)+B(5,5)+B(6,6)+B('x2','×2','sm')+B(1,1)+B(2,2)+B(3,3)+B('x3','×3','sm')+B(0,0,'z')+B('.','.')+B('qty','كمية للسطر','wide');
 }
 function renderOrder(){
  const t=calc(cur),st=S.settings,c=st.cur;

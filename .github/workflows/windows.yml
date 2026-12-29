@@ -34,7 +34,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: T2plus-Setup
-          path: desktop/dist/T2plus-Setup.exe
+          path: |
+            desktop/dist/T2plus-Setup.exe
+            desktop/dist/latest.yml
       - name: Publish release
         shell: bash
         env:
@@ -42,7 +44,7 @@ jobs:
         run: |
           VER=$(node -p "require('./desktop/package.json').version")
           if gh release view "v$VER" >/dev/null 2>&1; then
-            gh release upload "v$VER" desktop/dist/T2plus-Setup.exe --clobber
+            gh release upload "v$VER" desktop/dist/T2plus-Setup.exe desktop/dist/T2plus-Setup.exe.blockmap desktop/dist/latest.yml --clobber
           else
-            gh release create "v$VER" desktop/dist/T2plus-Setup.exe --title "T2+ v$VER" --notes "برنامج كاشير T2+ للويندوز. نزّل T2plus-Setup.exe وسطّبه." --latest
+            gh release create "v$VER" desktop/dist/T2plus-Setup.exe desktop/dist/T2plus-Setup.exe.blockmap desktop/dist/latest.yml --title "T2+ v$VER" --notes "برنامج كاشير T2+ للويندوز. نزّل T2plus-Setup.exe وسطّبه." --latest
           fi

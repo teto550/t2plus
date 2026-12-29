@@ -9,5 +9,7 @@ contextBridge.exposeInMainWorld('t2', {
   saveAs: (name, text) => ipcRenderer.invoke('t2:saveas', name, text),
   openBackups: () => ipcRenderer.invoke('t2:openbackups'),
   version: () => ipcRenderer.invoke('t2:version'),
-  onQuit: fn => ipcRenderer.on('t2:before-quit', () => fn())
+  onQuit: fn => ipcRenderer.on('t2:before-quit', () => fn()),
+  onUpdate: fn => ipcRenderer.on('t2:update', (_e, info) => fn(info)),
+  installUpdate: () => ipcRenderer.invoke('t2:installupdate')
 });

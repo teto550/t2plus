@@ -1,7 +1,7 @@
 {
   "name": "t2plus",
   "productName": "T2+",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "T2+ restaurant cashier (POS)",
   "author": "teto550",
   "main": "main.js",
@@ -44,6 +44,16 @@
       "createStartMenuShortcut": true,
       "shortcutName": "T2+",
       "artifactName": "T2plus-Setup.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "teto550",
+        "repo": "t2plus"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
   }
 }

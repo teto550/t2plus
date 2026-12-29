@@ -4,6 +4,7 @@ const { app, BrowserWindow, ipcMain, dialog, Menu, shell } = require('electron')
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
+const { autoUpdater } = require('electron-updater');
 
 let win = null;
 let quitting = false;
@@ -54,7 +55,26 @@ function createWindow() {
   });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  createWindow();
+  if (app.isPackaged) {
+    // Updates come from the GitHub releases of teto550/t2plus; they download in the
+    // background and install when the program is closed. Saved data stays in place.
+    autoUpdater.autoDownload = true;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.on('update-downloaded', info => { if (win && !win.isDestroyed()) win.webContents.send('t2:update', { version: info.version }); });
+    autoUpdater.on('error', () => {});
+    const check = () => autoUpdater.checkForUpdates().catch(() => {});
+    setTimeout(check, 8000);
+    setInterval(check, 4 * 60 * 60 * 1000);
+  }
+});
+
+ipcMain.handle('t2:installupdate', () => {
+  quitting = true;
+  setTimeout(() => autoUpdater.quitAndInstall(false, true), 300);
+  return true;
+});
 app.on('window-all-closed', () => app.quit());
 
 ipcMain.handle('t2:printers', async () => {

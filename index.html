@@ -233,7 +233,7 @@ const COLORS=['#2e9e5b','#1f7a4d','#e9a23b','#d9822b','#c8371e','#c2417a','#7c4d
 const TYPES=['صالة','تيك أواي','دليفري'];
 const K='t2plus_v1';
 const DEF={shop:'مطعم T2+',addr:'',phone:'',footer:'شكرًا لزيارتكم',cashier:'',pin:'1234',cur:'ج.م',tax:0,svc:0,svcDine:true,delFee:15,cols:4,rows:5,fav:8,scale:100,paper:80,autoPrint:true,kitchen:false,daily:true,pinReports:true,pinDisc:false,notes:'بدون بصل، حار، زيادة صلصة، بدون شطة',theme:'light',printer:'',kprinter:'',silent:true,copies:1,drawer:true,logo:'',requireShift:true};
-const VER='1.1.0';
+const VER='1.2.0';let updVer='';
 const D=window.t2&&window.t2.desktop?window.t2:null;
 
 function seed(){
@@ -379,6 +379,7 @@ function renderStatus(){
  <span>الوردية: <b>${sh?esc((sh.cashier||'مفتوحة')+' من '+hm(new Date(sh.at))):'مقفولة'}</b></span>
  <span>الطابعة: <b>${D?(st.printer?esc(st.printer):'مش متحددة'):'من المتصفح'}</b>${lastPrintErr?' · <b style="color:#ff8a70">'+esc(lastPrintErr)+'</b>':''}</span>
  ${D?`<span>آخر نسخة احتياطية: <b>${lastBkOk?hm(new Date(lastBkOk)):'لسه'}</b></span>`:''}
+ ${updVer?`<button data-upd style="min-height:26px;padding:2px 10px;font-size:12px;background:var(--ok);color:#fff">تحديث ${esc(updVer)} جاهز، سطّبه دلوقتي</button>`:''}
  <span class="sp"></span><span>F2 كاش · F3 فيزا · F4 تعليق · F8 مطبخ</span><span>T2+ ${VER}${D?' ويندوز':''}</span>`;
 }
 addEventListener('online',()=>renderStatus());addEventListener('offline',()=>renderStatus());
@@ -786,6 +787,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='hSet')return settingsDlg();
  if(b.id==='hRep')return reportsDlg();
  if(b.id==='hHeld')return heldDlg();
+ if(b.hasAttribute('data-upd')&&D){if(await ask('تسطّب التحديث دلوقتي؟ البرنامج هيقفل ويفتح تاني، وكل البيانات هتفضل زي ما هي.','سطّب التحديث')){autoBackup(true);setTimeout(()=>D.installUpdate(),700)}return}
  if(b.id==='hShift')return shiftDlg();
  if(b.id==='hDrawer'){if(!await askPin())return;if(await drawer()){toast('الدرج اتفتح');if(S.shift){S.shift.drawers=(S.shift.drawers||0)+1;save()}}return}
  if(b.id==='hFull'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}return}
@@ -822,7 +824,7 @@ document.addEventListener('keydown',e=>{
 });
 renderAll();clock();
 if(!load())save();
-if(D){D.onQuit&&D.onQuit(()=>autoBackup(true));setInterval(()=>autoBackup(true),60*60e3);setTimeout(()=>autoBackup(true),5000)}
+if(D){D.onQuit&&D.onQuit(()=>autoBackup(true));D.onUpdate&&D.onUpdate(i=>{updVer=String(i&&i.version||'');renderStatus();toast(`نسخة جديدة ${updVer} نزلت، وهتتسطّب لوحدها لما تقفل البرنامج.`,6000)});setInterval(()=>autoBackup(true),60*60e3);setTimeout(()=>autoBackup(true),5000)}
 })();
 </script>
 </body>

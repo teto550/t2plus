@@ -9,6 +9,7 @@ def rep(a,b):
     s=s.replace(a,b)
 rep('const DEMO=false;','const DEMO=true;')
 s=s.replace('url(fonts/','url(../fonts/')
+s=s.replace('href="fonts/','href="../fonts/')
 rep('href="icon.png"','href="../icon.png"')
 os.makedirs(os.path.join(here,'demo'),exist_ok=True)
 open(os.path.join(here,'demo','index.html'),'w',encoding='utf-8').write(s)

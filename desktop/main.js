@@ -36,6 +36,9 @@ function createWindow() {
   // Links open in the normal browser; the cashier page never navigates away.
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', e => e.preventDefault());
+  win.webContents.on('will-attach-webview', e => e.preventDefault());
+  // The cashier never needs the camera, microphone, location or notifications.
+  win.webContents.session.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
 
   win.webContents.on('before-input-event', (e, i) => {
     if (i.type !== 'keyDown') return;

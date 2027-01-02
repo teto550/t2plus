@@ -16,7 +16,7 @@
 
 ## النسخة التجريبية
 
-لينك يتبعت لصاحب مطعم يجرب البرنامج قبل ما يشتري: https://teto550.github.io/t2plus/demo/
+لينك يتبعت لصاحب مطعم يجرب البرنامج قبل ما يشتري: https://t2plus.pages.dev/demo/
 
 فيها منيو وخامات وطيارين ومبيعات أسبوع جاهزين، وعلامة «نسخة تجريبية» على الشاشة والفاتورة، ومن غير تقارير الموبايل، وزرار يرجّعها زي الأول. بياناتها منفصلة عن النسخة الكاملة.
 بعد أي تعديل في index.html شغّل python build-demo.py علشان النسخة التجريبية تتحدث.
@@ -40,6 +40,11 @@
 
 
 ## الاستضافة على Cloudflare Pages (مجاني)
+
+النسخة الكاملة: https://t2plus.pages.dev/
+النسخة التجريبية: https://t2plus.pages.dev/demo/
+صفحة صاحب المطعم: https://t2plus.pages.dev/owner.html (اللينك الكامل بييجي من إعدادات البرنامج)
+موقع GitHub القديم لسه شغال كنسخة احتياطية.
 
 ملف _headers في الريبو بيحط إعدادات الأمان (CSP و X-Frame-Options و HSTS وغيرهم) لما الموقع يتنشر على Cloudflare Pages.
 الإعداد: Workers & Pages ثم Create ثم Pages ثم Connect to Git، واختار teto550/t2plus، من غير Build command، و Build output directory = /

@@ -37,3 +37,10 @@
 
 البرنامج بيبعت ملخص المبيعات (من غير بيانات العملاء) لـ Firebase Firestore على الخطة المجانية، وصاحب المطعم بيفتح صفحة owner.html على الموبايل.
 القواعد اللي تتحط في Firestore موجودة في ملف firestore.rules.
+
+
+## الاستضافة على Cloudflare Pages (مجاني)
+
+ملف _headers في الريبو بيحط إعدادات الأمان (CSP و X-Frame-Options و HSTS وغيرهم) لما الموقع يتنشر على Cloudflare Pages.
+الإعداد: Workers & Pages ثم Create ثم Pages ثم Connect to Git، واختار teto550/t2plus، من غير Build command، و Build output directory = /
+التحديث التلقائي لبرنامج الويندوز شغال من GitHub Releases زي ما هو.

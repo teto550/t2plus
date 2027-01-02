@@ -1211,7 +1211,8 @@ $('#lgPin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 function lockNow(){if(!S.settings.login)return toast('الدخول بالكود مقفول من الإعدادات');logA('خروج');meId=null;closeModal();showLogin()}
 
 /* ---------- owner phone summary (Firebase Firestore REST, free tier) ---------- */
-function ownerLink(){const st=S.settings;if(!st.cloud||!st.fbProject||!st.fbKey||!st.shopKey)return '';return `https://teto550.github.io/t2plus/owner.html#p=${encodeURIComponent(st.fbProject)}&k=${encodeURIComponent(st.fbKey)}&s=${encodeURIComponent(st.shopKey)}`}
+const WEB_BASE=(location.protocol==='https:'&&!/\/demo\//.test(location.pathname))?location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,''):'https://teto550.github.io/t2plus/';
+function ownerLink(){const st=S.settings;if(!st.cloud||!st.fbProject||!st.fbKey||!st.shopKey)return '';return `${WEB_BASE}owner.html#p=${encodeURIComponent(st.fbProject)}&k=${encodeURIComponent(st.fbKey)}&s=${encodeURIComponent(st.shopKey)}`}
 function summary(){
  const st=S.settings,td=today(),ok=S.sales.filter(s=>!s.void),day=ok.filter(s=>s.day===td),sm=(a,f)=>r2(a.reduce((x,s)=>x+(f(s)||0),0));
  const grp=(a,f)=>{const m={};a.forEach(s=>{const k=f(s);m[k]=m[k]||{n:0,v:0};m[k].n++;m[k].v=r2(m[k].v+s.total)});return m};
